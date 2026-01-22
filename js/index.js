@@ -34,4 +34,35 @@ document.addEventListener('DOMContentLoaded', () => {
         const h2 = bandInfo.querySelector('h2');
         h2.insertAdjacentElement('afterend', genreParagraph);
     });
+
+    //Make a form using DOM manipulation to submit favorite band
+    const form = document.createElement('form');
+    form.id = 'favorite-band-form';
+    const label = document.createElement('label');
+    label.for = 'favorite-band';
+    label.textContent = 'Enter your favorite band(no judgements): ';
+    label.placeholder = 'Your favorite band';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.id = 'favorite-band';
+    input.name = 'favorite-band';
+    input.required = true;
+
+    const submitButton = document.createElement('button');
+    submitButton.type = 'submit';
+    submitButton.textContent = 'Submit';
+    form.appendChild(label);
+    form.appendChild(input);
+    form.appendChild(submitButton);
+    mainContent.appendChild(form);
+    // Add event listener to the form
+    form.addEventListener('submit', (event) => {
+        event.preventDefault(); // Prevent form submission
+        const favoriteBand = input.value;
+        window.alert('Your favorite band is: ' + favoriteBand);
+        form.reset(); // Reset the form
+    });
 });
+
+
