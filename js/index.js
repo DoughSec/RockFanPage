@@ -43,25 +43,53 @@ document.addEventListener('DOMContentLoaded', () => {
     label.textContent = 'Enter your favorite band(no judgements): ';
     label.placeholder = 'Your favorite band';
 
+    // Create input element and set attributes
     const input = document.createElement('input');
     input.type = 'text';
     input.id = 'favorite-band';
     input.name = 'favorite-band';
     input.required = true;
+    input.placeholder = 'Your favorite band';
 
+    // Create error message element
+    const errorMessage = document.createElement('span');
+    errorMessage.style.color = 'red';
+    errorMessage.style.marginLeft = '10px';
+    errorMessage.style.display = 'none';
+
+    // Create submit button
     const submitButton = document.createElement('button');
     submitButton.type = 'submit';
     submitButton.textContent = 'Submit';
+    // Append elements to the form
     form.appendChild(label);
     form.appendChild(input);
+    form.appendChild(errorMessage);
     form.appendChild(submitButton);
     mainContent.appendChild(form);
+
+    // Use firstChild to style the first child of the form (the label)
+    form.firstChild.style.fontWeight = 'bold';
+
+    // Event-based validation on input
+    input.addEventListener('input', () => {
+        // Simple validation: at least 2 characters
+        if (input.value.trim().length < 2) {
+            errorMessage.textContent = 'Must be at least 2 characters';
+            errorMessage.style.display = 'inline';
+        } else {
+            errorMessage.style.display = 'none';
+        }
+    });
+
     // Add event listener to the form
     form.addEventListener('submit', (event) => {
         event.preventDefault(); // Prevent form submission
         const favoriteBand = input.value;
         window.alert('Your favorite band is: ' + favoriteBand);
+        window.console.log('Favorite Band Submitted: ' + favoriteBand);
         form.reset(); // Reset the form
+        errorMessage.style.display = 'none';
     });
 });
 
