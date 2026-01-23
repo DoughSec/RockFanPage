@@ -61,11 +61,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitButton = document.createElement('button');
     submitButton.type = 'submit';
     submitButton.textContent = 'Submit';
-    // Append elements to the form
-    form.appendChild(label);
-    form.appendChild(input);
-    form.appendChild(errorMessage);
-    form.appendChild(submitButton);
+
+    // Use DocumentFragment to build form elements efficiently
+    const fragment = document.createDocumentFragment();
+    fragment.appendChild(label);
+    fragment.appendChild(input);
+    fragment.appendChild(errorMessage);
+    fragment.appendChild(submitButton);
+    form.appendChild(fragment);
     mainContent.appendChild(form);
 
     // Use firstChild to style the first child of the form (the label)
